@@ -97,7 +97,22 @@ export default function BookRide() {
 
     if (isRecording) {
       recognitionRef.current.stop();
-    } else {
+    } 
+    // else {
+    //   setTranscript([]);
+    //   setparsedData("");
+    //   const welcomeMessage =
+    //     "Hi! Welcome to RideBuddy. Please say your pickup and drop location, time, travel date, and vehicle type to book your ride.";
+
+    //   if ("speechSynthesis" in window) {
+    //     const utterance = new SpeechSynthesisUtterance(welcomeMessage);
+    //     utterance.lang = "en-GB";
+    //     speechSynthesis.speak(utterance);
+    //   }
+
+    //   recognitionRef.current.start();
+    // }
+    else {
       setTranscript([]);
       setparsedData("");
       const welcomeMessage =
@@ -107,9 +122,15 @@ export default function BookRide() {
         const utterance = new SpeechSynthesisUtterance(welcomeMessage);
         utterance.lang = "en-GB";
         speechSynthesis.speak(utterance);
+
+        // start recording AFTER greeting finishes event handler
+        utterance.onend = () => {
+          recognitionRef.current.start();
+          //from here code goes to useeffect of isRecording that is recognition.onresult
+        };
       }
 
-      recognitionRef.current.start();
+      //recognitionRef.current.start();
     }
 
     setIsRecording(!isRecording);
